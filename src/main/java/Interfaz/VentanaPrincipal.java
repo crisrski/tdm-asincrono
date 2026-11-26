@@ -4,24 +4,23 @@
  */
 package Interfaz;
 
+import Logica.CalculadoraTDM;
+
 /**
  *
  * @author criski
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
-
     /**
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
         initComponents();
-       
-        
         cargarConfiguracion();
     }
- private final java.util.List<javax.swing.JTextField> camposEntradas = new java.util.ArrayList<>();
+    
+    private final java.util.List<javax.swing.JTextField> camposEntradas = new java.util.ArrayList<>();
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -34,8 +33,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jPanel2 = new javax.swing.JPanel();
         PanelPrincipal = new javax.swing.JPanel();
-        lblTitulo = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
+        panelBotones = new javax.swing.JPanel();
         lblRanuras = new javax.swing.JLabel();
         spinnerRanuras = new javax.swing.JSpinner();
         fieldEntradas = new javax.swing.JTextField();
@@ -43,10 +41,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnConfirmar = new javax.swing.JButton();
         btnCalcular = new javax.swing.JButton();
         panelTrama = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        scrollTramas = new javax.swing.JScrollPane();
         areaTramas = new javax.swing.JTextArea();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        scrollEntradas = new javax.swing.JScrollPane();
         panelEntradas = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -61,55 +61,67 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
+        setSize(new java.awt.Dimension(720, 980));
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitulo.setText("División del Tiempo");
+        PanelPrincipal.setBackground(new java.awt.Color(16, 40, 122));
 
-        lblRanuras.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        panelBotones.setBackground(new java.awt.Color(250, 197, 157));
+        panelBotones.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        panelBotones.setForeground(new java.awt.Color(232, 143, 143));
+
+        lblRanuras.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblRanuras.setText("Número de Ranuras:");
 
-        lblEntradas.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        spinnerRanuras.setModel(new javax.swing.SpinnerNumberModel(3, 1, 100, 1));
+
+        lblEntradas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblEntradas.setText("Número de Entradas:");
 
+        btnConfirmar.setBackground(new java.awt.Color(9, 154, 9));
         btnConfirmar.setText("Confirmar");
         btnConfirmar.addActionListener(this::btnConfirmarActionPerformed);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(200, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblEntradas)
-                    .addComponent(lblRanuras))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(fieldEntradas, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(spinnerRanuras, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnConfirmar)))
-                .addGap(141, 141, 141))
+        btnCalcular.setBackground(new java.awt.Color(9, 154, 9));
+        btnCalcular.setText("Calcular");
+        btnCalcular.addActionListener(this::btnCalcularActionPerformed);
+
+        javax.swing.GroupLayout panelBotonesLayout = new javax.swing.GroupLayout(panelBotones);
+        panelBotones.setLayout(panelBotonesLayout);
+        panelBotonesLayout.setHorizontalGroup(
+            panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBotonesLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnConfirmar)
+                    .addGroup(panelBotonesLayout.createSequentialGroup()
+                        .addGroup(panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblEntradas)
+                            .addComponent(lblRanuras))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(fieldEntradas, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(btnCalcular)
+                                .addComponent(spinnerRanuras, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addGap(337, 337, 337))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        panelBotonesLayout.setVerticalGroup(
+            panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelBotonesLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblEntradas, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(fieldEntradas, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRanuras)
-                    .addComponent(spinnerRanuras, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnConfirmar))
-                .addContainerGap(21, Short.MAX_VALUE))
+                    .addComponent(spinnerRanuras, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(panelBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnConfirmar)
+                    .addComponent(btnCalcular))
+                .addContainerGap())
         );
-
-        btnCalcular.setText("Calcular");
-        btnCalcular.addActionListener(this::btnCalcularActionPerformed);
 
         panelTrama.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Tramas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
         panelTrama.setLayout(new java.awt.BorderLayout());
@@ -117,9 +129,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         areaTramas.setEditable(false);
         areaTramas.setColumns(20);
         areaTramas.setRows(5);
-        jScrollPane2.setViewportView(areaTramas);
+        scrollTramas.setViewportView(areaTramas);
 
-        panelTrama.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+        panelTrama.add(scrollTramas, java.awt.BorderLayout.CENTER);
 
         panelEntradas.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Entradas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
 
@@ -134,61 +146,74 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .addGap(0, 540, Short.MAX_VALUE)
         );
 
-        jScrollPane1.setViewportView(panelEntradas);
+        scrollEntradas.setViewportView(panelEntradas);
+
+        jPanel1.setBackground(new java.awt.Color(236, 149, 93));
+        jPanel1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+
+        lblTitulo.setBackground(new java.awt.Color(89, 158, 81));
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitulo.setText("División del Tiempo");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTitulo)
+                .addContainerGap(8, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout PanelPrincipalLayout = new javax.swing.GroupLayout(PanelPrincipal);
         PanelPrincipal.setLayout(PanelPrincipalLayout);
         PanelPrincipalLayout.setHorizontalGroup(
             PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+            .addGroup(PanelPrincipalLayout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(panelBotones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                                .addGap(20, 20, 20)
-                                .addComponent(panelTrama, javax.swing.GroupLayout.PREFERRED_SIZE, 544, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelPrincipalLayout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnCalcular)
-                                .addGap(234, 234, 234))))
-                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(21, Short.MAX_VALUE))
+                        .addComponent(scrollEntradas, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(panelTrama, javax.swing.GroupLayout.PREFERRED_SIZE, 515, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
         PanelPrincipalLayout.setVerticalGroup(
             PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                .addGap(24, 24, 24)
-                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(25, 25, 25)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                        .addGap(163, 163, 163)
-                        .addComponent(panelTrama, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(48, 48, 48)
-                        .addComponent(btnCalcular))
-                    .addGroup(PanelPrincipalLayout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 457, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(153, Short.MAX_VALUE))
+                .addGap(48, 48, 48)
+                .addComponent(panelBotones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(scrollEntradas, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(panelTrama, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(286, 286, 286))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(PanelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(PanelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(PanelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -196,12 +221,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void btnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarActionPerformed
         generarCamposEntradas();    
-    // TODO add your handling code here:
+        // TODO add your handling code here:
     }//GEN-LAST:event_btnConfirmarActionPerformed
 
     private void btnCalcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalcularActionPerformed
-        // TODO add your handling code here:
         calcularTramas();
+        // TODO add your handling code here:  
     }//GEN-LAST:event_btnCalcularActionPerformed
     
                                            
@@ -209,54 +234,28 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void cargarConfiguracion() {
         setTitle("Multiplexación (TDM Asíncrona)");
         setResizable(true);
-        setSize(980, 720);
         setLocationRelativeTo(null);
-
-      spinnerRanuras.setModel(new javax.swing.SpinnerNumberModel(3, 1, 100, 1));
-areaTramas.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 13));
-        revalidate();
-        repaint();
     }
-
-    public static void main(String args[]) {
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
-    }
-
+    
     private void generarCamposEntradas() {
         panelEntradas.removeAll();
         camposEntradas.clear();
         panelEntradas.setLayout(new java.awt.GridBagLayout());
-
         int cantidad;
-
+        
         try {
             cantidad = Integer.parseInt(fieldEntradas.getText().trim());
         } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Escribe un número válido de entradas."
-            );
+            javax.swing.JOptionPane.showMessageDialog(this,"Escribe un número válido de entradas.");
             return;
         }
 
-        if (cantidad < 1) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "El número de entradas debe ser mayor que cero."
-            );
+        if (cantidad < 2) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Debe haber al menos 2 entradas para que las ranuras sean menores que las entradas.");
             return;
         }
+
+        actualizarRangoRanuras(cantidad);
 
         java.awt.GridBagConstraints gbc = new java.awt.GridBagConstraints();
         gbc.insets = new java.awt.Insets(5, 8, 5, 8);
@@ -271,100 +270,42 @@ areaTramas.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 13));
 
             gbc.gridx = 0;
             panelEntradas.add(etiqueta, gbc);
-
             gbc.gridx = 1;
             panelEntradas.add(campo, gbc);
-
             gbc.gridy++;
         }
 
         panelEntradas.revalidate();
         panelEntradas.repaint();
     }
-private void calcularTramas() {
+
+    private void actualizarRangoRanuras(int cantidadEntradas) {
+        int minimo = 1;
+        int maximo = cantidadEntradas - 1;
+        int valorActual = (Integer) spinnerRanuras.getValue();
+        int valorInicial = Math.max(minimo, Math.min(valorActual, maximo));
+        spinnerRanuras.setModel(new javax.swing.SpinnerNumberModel(valorInicial, minimo, maximo, 1));
+    }
+    
+    private void calcularTramas() {
         if (camposEntradas.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Primero confirma el número de entradas.");
             return;
         }
 
-        int ranuras = (Integer) spinnerRanuras.getValue();
-        int numEntradas = camposEntradas.size();
-
-        java.util.List<String> colas = new java.util.ArrayList<>();
-        int maxLongitud = 0;
-        for (int i = 0; i < numEntradas; i++) {
-            String texto = camposEntradas.get(i).getText().trim();
-            colas.add(texto);
-            if (texto.length() > maxLongitud) {
-                maxLongitud = texto.length();
-            }
+        java.util.List<String> entradas = new java.util.ArrayList<>();
+        for (javax.swing.JTextField campo : camposEntradas) {
+            entradas.add(campo.getText().trim());
         }
 
-        java.util.List<String> unidades = new java.util.ArrayList<>();
-        for (int ronda = 0; ronda < maxLongitud; ronda++) {
-            for (int i = 0; i < numEntradas; i++) {
-                String texto = colas.get(i);
-                if (ronda < texto.length()) {
-                    unidades.add("E" + (i + 1) + ":" + texto.charAt(ronda));
-                }
-            }
+        try {
+            String resultado = CalculadoraTDM.generarResultado(entradas, (Integer) spinnerRanuras.getValue());areaTramas.setText(resultado);areaTramas.setCaretPosition(0);
+        } catch (IllegalArgumentException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
         }
-
-        if (unidades.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Escribe al menos un carácter en las entradas.");
-            return;
-        }
-
-        int bitsDirPorCar = numEntradas <= 1
-                ? 1
-                : (int) Math.ceil(Math.log(numEntradas) / Math.log(2));
-
-        int totalCaracteres = unidades.size();
-        int numTramas = (int) Math.ceil((double) totalCaracteres / ranuras);
-        int relleno = (numTramas * ranuras) - totalCaracteres;
-
-        int bitsReales = totalCaracteres * 8;
-        int bitsDireccionTotal = totalCaracteres * bitsDirPorCar;
-        int bitsTramadoTotal = numTramas; // 1 bit por trama
-        int bitsPorTrama = (ranuras * 8) + (ranuras * bitsDirPorCar) + 1;
-
-        StringBuilder sb = new StringBuilder();
-        sb.append("Ranuras por trama: ").append(ranuras).append(" (derecha a izquierda + bit de tramado a la derecha)\n");
-        sb.append("Total de tramas: ").append(numTramas).append("\n");
-        sb.append("Caracteres enviados: ").append(totalCaracteres).append("\n");
-        sb.append("Bits dirección por carácter: ").append(bitsDirPorCar).append("\n");
-        sb.append("Bits de dirección totales: ").append(bitsDireccionTotal).append("\n");
-        sb.append("Bits de tramado totales: ").append(bitsTramadoTotal).append("\n");
-        sb.append("Bits reales (8 bits/car): ").append(bitsReales).append("\n");
-        sb.append("Bits por trama: ").append(bitsPorTrama).append("\n");
-        sb.append("Espacios de relleno: ").append(relleno).append("\n\n");
-
-        int indice = 0;
-        for (int t = 1; t <= numTramas; t++) {
-            String[] slots = new String[ranuras];
-
-            for (int r = ranuras - 1; r >= 0; r--) {
-                if (indice < unidades.size()) {
-                    slots[r] = "[" + unidades.get(indice) + "]";
-                    indice++;
-                } else {
-                    slots[r] = "[---]";
-                }
-            }
-
-            int bitTramado = (t % 2 == 1) ? 1 : 0;
-
-            sb.append("Trama ").append(t).append(": ");
-            for (int r = 0; r < ranuras; r++) {
-                sb.append(slots[r]).append(" ");
-            }
-            sb.append("| [Bit tramado: ").append(bitTramado).append("]\n");
-        }
-
-        areaTramas.setText(sb.toString());
-        areaTramas.setCaretPosition(0);
     }
-
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelPrincipal;
     private javax.swing.JTextArea areaTramas;
@@ -373,13 +314,17 @@ private void calcularTramas() {
     private javax.swing.JTextField fieldEntradas;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblEntradas;
     private javax.swing.JLabel lblRanuras;
     private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel panelBotones;
     private javax.swing.JPanel panelEntradas;
     private javax.swing.JPanel panelTrama;
+    private javax.swing.JScrollPane scrollEntradas;
+    private javax.swing.JScrollPane scrollTramas;
     private javax.swing.JSpinner spinnerRanuras;
     // End of variables declaration//GEN-END:variables
 }
+
+
+

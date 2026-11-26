@@ -4,10 +4,15 @@
  */
 package Main;
 
+import Interfaz.VentanaPrincipal;
+
 /**
  *
  * @author criski
  */
 public class Inicio {
-    
+    public static void main(String[] args){
+        VentanaPrincipal v1 = new VentanaPrincipal();
+        v1.setVisible(true);
+    }               
 }
