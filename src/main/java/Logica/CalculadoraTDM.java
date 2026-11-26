@@ -50,7 +50,7 @@ public final class CalculadoraTDM {
             }
             salida.append("Trama ").append(t).append(": ");
             for (String slot : slots) salida.append(slot).append(' ');
-            salida.append("| Bit Tramado: ").append(t % 2 == 1 ? 0 : 1).append("]\n");
+            salida.append("| Bit Tramado: ").append(t % 2 == 1 ? 0 : 1).append('\n');
         }
         
         salida.append('\n').append("Ranuras de Tiempo: ").append(ranuras).append('\n')

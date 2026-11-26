@@ -63,25 +63,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setResizable(false);
         setSize(new java.awt.Dimension(720, 980));
 
-        PanelPrincipal.setBackground(new java.awt.Color(16, 40, 122));
+        PanelPrincipal.setBackground(new java.awt.Color(255, 255, 255));
 
-        panelBotones.setBackground(new java.awt.Color(250, 197, 157));
+        panelBotones.setBackground(new java.awt.Color(204, 204, 204));
         panelBotones.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         panelBotones.setForeground(new java.awt.Color(232, 143, 143));
 
         lblRanuras.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblRanuras.setText("Número de Ranuras:");
 
-        spinnerRanuras.setModel(new javax.swing.SpinnerNumberModel(3, 1, 100, 1));
+        spinnerRanuras.setModel(new javax.swing.SpinnerNumberModel(1, 1, 100, 1));
 
         lblEntradas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblEntradas.setText("Número de Entradas:");
 
-        btnConfirmar.setBackground(new java.awt.Color(9, 154, 9));
         btnConfirmar.setText("Confirmar");
         btnConfirmar.addActionListener(this::btnConfirmarActionPerformed);
 
-        btnCalcular.setBackground(new java.awt.Color(9, 154, 9));
         btnCalcular.setText("Calcular");
         btnCalcular.addActionListener(this::btnCalcularActionPerformed);
 
@@ -123,16 +121,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        panelTrama.setBackground(new java.awt.Color(255, 255, 255));
         panelTrama.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Tramas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
         panelTrama.setLayout(new java.awt.BorderLayout());
 
         areaTramas.setEditable(false);
+        areaTramas.setBackground(new java.awt.Color(255, 255, 255));
         areaTramas.setColumns(20);
         areaTramas.setRows(5);
         scrollTramas.setViewportView(areaTramas);
 
         panelTrama.add(scrollTramas, java.awt.BorderLayout.CENTER);
 
+        panelEntradas.setBackground(new java.awt.Color(255, 255, 255));
         panelEntradas.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Entradas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
 
         javax.swing.GroupLayout panelEntradasLayout = new javax.swing.GroupLayout(panelEntradas);
@@ -148,7 +149,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         scrollEntradas.setViewportView(panelEntradas);
 
-        jPanel1.setBackground(new java.awt.Color(236, 149, 93));
+        jPanel1.setBackground(new java.awt.Color(153, 153, 153));
         jPanel1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         lblTitulo.setBackground(new java.awt.Color(89, 158, 81));
@@ -238,23 +239,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
     
     private void generarCamposEntradas() {
-        panelEntradas.removeAll();
-        camposEntradas.clear();
-        panelEntradas.setLayout(new java.awt.GridBagLayout());
         int cantidad;
         
         try {
             cantidad = Integer.parseInt(fieldEntradas.getText().trim());
         } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(this,"Escribe un número válido de entradas.");
+            javax.swing.JOptionPane.showMessageDialog(this,"Número No Valido De Entradas.");
             return;
         }
 
         if (cantidad < 2) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Debe haber al menos 2 entradas para que las ranuras sean menores que las entradas.");
+            javax.swing.JOptionPane.showMessageDialog(this, "Se Necesitan Minimo 2 Entradas.");
             return;
         }
 
+        panelEntradas.removeAll();
+        camposEntradas.clear();
+        panelEntradas.setLayout(new java.awt.GridBagLayout());
         actualizarRangoRanuras(cantidad);
 
         java.awt.GridBagConstraints gbc = new java.awt.GridBagConstraints();
@@ -262,9 +263,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gbc.anchor = java.awt.GridBagConstraints.CENTER;
         gbc.gridy = 0;
 
-        javax.swing.ImageIcon icono = new javax.swing.ImageIcon(getClass().getResource("/compu.png"));
+        java.net.URL recursoIcono = getClass().getResource("/compu.png");
+        javax.swing.ImageIcon icono = recursoIcono == null ? null : new javax.swing.ImageIcon(recursoIcono);
         for (int i = 1; i <= cantidad; i++) {
-            javax.swing.JLabel etiqueta = new javax.swing.JLabel("Entrada " + i + ":", icono, javax.swing.SwingConstants.LEFT);
+            javax.swing.JLabel etiqueta = icono == null
+                    ? new javax.swing.JLabel("Entrada " + i + ":")
+                    : new javax.swing.JLabel("Entrada " + i + ":", icono, javax.swing.SwingConstants.LEFT);
             javax.swing.JTextField campo = new javax.swing.JTextField(10);
             camposEntradas.add(campo);
 
